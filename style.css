@@ -1,0 +1,764 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+overflow-x:hidden;
+font-family:'Poppins',sans-serif;
+background:#fdf6f0;
+text-align:center;
+}
+
+
+
+/* ---------------- HERO SECTION ---------------- */
+
+.hero{
+display:none;
+min-height:100vh;
+
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+position:relative;
+
+background-image:url("https://images.unsplash.com/photo-1519741497674-611481863552");
+background-size:cover;
+background-position:center;
+
+color:white;
+
+padding:40px 20px 120px 20px;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:120px;
+
+background:linear-gradient(
+rgba(0,0,0,0),
+rgba(248,244,239,0.8),
+#f8f4ef
+);
+}
+
+.hero h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+text-shadow:2px 2px 8px rgba(0,0,0,.6);
+}
+
+.hero h2{
+font-size:36px;
+margin-top:10px;
+text-shadow:2px 2px 8px rgba(0,0,0,.6);
+}
+
+.hero h3{
+margin-top:10px;
+font-size:26px;
+}
+
+
+
+/* ---------------- DATE ---------------- */
+
+.wedding-date{
+font-family:'Allura',cursive;
+font-size:80px;
+margin:10px 0;
+
+letter-spacing:2px;
+
+text-shadow:
+2px 2px 0px rgba(0,0,0,.4),
+4px 4px 12px rgba(0,0,0,.6);
+}
+
+
+
+/* ---------------- COUNTDOWN ---------------- */
+
+.countdown-section{
+margin-top:20px;
+}
+
+.countdown{
+display:flex;
+gap:18px;
+justify-content:center;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.time-box{
+background:rgba(255,255,255,.2);
+padding:18px 22px;
+
+border-radius:10px;
+
+backdrop-filter:blur(6px);
+}
+
+.time-box span{
+font-size:32px;
+font-weight:bold;
+display:block;
+}
+
+.time-box p{
+font-size:14px;
+margin-top:4px;
+}
+
+
+
+/* ---------------- EVENTS ---------------- */
+
+.events-section{
+background:#f8f4ef;
+padding:80px 20px;
+}
+
+.events-title{
+font-family:'Playfair Display',serif;
+font-size:40px;
+margin-bottom:60px;
+color:#333;
+}
+
+.events-container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:30px;
+}
+
+.event-card{
+background:white;
+
+padding:30px 40px;
+
+border-radius:12px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+transition:.3s;
+
+width:220px;
+}
+
+.event-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+
+
+/* ---------------- WOW INTRO ---------------- */
+
+.wow-intro{
+position:fixed;
+
+top:0;
+left:0;
+
+width:100vw;
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+overflow:hidden;
+
+z-index:3000;
+}
+
+
+
+/* background blur */
+
+.intro-bg{
+position:absolute;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background-image:
+linear-gradient(
+rgba(20,10,5,0.75),
+rgba(40,15,10,0.85)
+),
+url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+
+background-size:cover;
+background-position:center;
+
+filter:blur(5px) brightness(.9);
+
+transform:scale(1.08);
+}
+
+.intro-bg::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+radial-gradient(circle at center,
+rgba(212,175,55,0.35),
+transparent 60%
+);
+
+opacity:.8;
+}
+
+
+
+/* intro text */
+
+.intro-content{
+position:relative;
+text-align:center;
+
+width:100%;
+padding:20px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.intro-family{
+font-family:'Playfair Display',serif;
+
+font-size:30px;
+
+letter-spacing:4px;
+
+color:white;
+
+margin-bottom:10px;
+}
+
+.intro-invite{
+font-size:18px;
+
+letter-spacing:3px;
+
+color:white;
+
+opacity:.85;
+
+margin-bottom:40px;
+}
+
+
+
+/* ---------------- ROYAL CARD ---------------- */
+
+.royal-card{
+
+width:min(90vw,700px);
+
+aspect-ratio:16/9;
+
+display:flex;
+
+perspective:2000px;
+
+cursor:pointer;
+
+box-shadow:0 40px 80px rgba(0,0,0,.6);
+
+position:relative;
+
+margin:auto;
+
+transform:translateY(20px);
+}
+
+
+
+/* card glow */
+
+.royal-card::after{
+content:"";
+
+position:absolute;
+
+width:400px;
+height:400px;
+
+background:radial-gradient(circle,#d4af37,transparent);
+
+opacity:.15;
+
+filter:blur(80px);
+
+z-index:-1;
+}
+
+
+
+/* card sides */
+
+.card-left,
+.card-right{
+
+width:50%;
+height:100%;
+
+background:
+url("https://www.transparenttextures.com/patterns/cotton.png"),
+linear-gradient(#f8f2e8,#efe5d6);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+box-shadow:inset 0 0 30px rgba(0,0,0,.15);
+
+backface-visibility:hidden;
+}
+
+
+
+.card-right{
+flex-direction:column;
+font-family:'Playfair Display',serif;
+}
+
+
+
+/* invitation text */
+
+.card-right h1{
+
+font-size:clamp(32px,6vw,64px);
+
+letter-spacing:6px;
+
+background:linear-gradient(#d6b46b,#f3e1b0);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+
+
+
+/* tap text */
+
+.tap-open{
+
+margin-top:24px;
+
+font-size:clamp(14px,2vw,18px);
+
+letter-spacing:2px;
+
+color:#6c5b48;
+}
+
+
+
+/* ---------------- PETALS ---------------- */
+
+.petals{
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+background-image:url("https://pngimg.com/uploads/rose_petals/rose_petals_PNG28.png");
+
+background-size:280px;
+
+opacity:.15;
+
+animation:petalFall 20s linear infinite;
+
+z-index:-1;
+}
+
+@keyframes petalFall{
+
+0%{
+background-position:0 -1000px;
+}
+
+100%{
+background-position:0 1000px;
+}
+
+}
+
+
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width:768px){
+
+.hero h1{
+font-size:46px;
+}
+
+.hero h2{
+font-size:28px;
+}
+
+.wedding-date{
+font-size:56px;
+}
+
+.countdown{
+gap:12px;
+}
+
+.time-box{
+padding:14px 16px;
+}
+
+.events-title{
+font-size:30px;
+}
+
+.event-card{
+width:90%;
+}
+
+.royal-card{
+width:92vw;
+aspect-ratio:16/10;
+}
+
+}
+
+
+
+/* small phones */
+
+@media (max-width:480px){
+
+.wedding-date{
+font-size:46px;
+}
+
+.card-right h1{
+letter-spacing:4px;
+}
+
+}
+
+/* ---------------- VENUE SECTION ---------------- */
+
+.venue-section{
+background:#ffffff;
+padding:100px 20px;
+text-align:center;
+}
+
+.venue-title{
+font-family:'Playfair Display',serif;
+font-size:40px;
+margin-bottom:25px;
+color:#333;
+}
+
+.venue-name{
+font-family:'Playfair Display',serif;
+font-size:46px;
+font-weight:700;
+margin-bottom:10px;
+color:#2b2b2b;
+}
+
+.venue-address{
+font-size:18px;
+color:#666;
+margin-bottom:35px;
+}
+
+.map-wrapper{
+position:relative;
+max-width:850px;
+margin:40px auto;
+
+border-radius:15px;
+overflow:hidden;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.map-wrapper::after{
+content:"";
+
+position:absolute;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,0.15),
+rgba(0,0,0,0.35)
+);
+
+pointer-events:none;
+}
+
+.map-wrapper iframe{
+width:100%;
+height:350px;
+border:0;
+}
+
+.directions-btn{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+
+background:linear-gradient(45deg,#8b0000,#c1121f);
+color:white;
+
+padding:12px 28px;
+
+border-radius:30px;
+text-decoration:none;
+
+font-size:16px;
+
+box-shadow:0 6px 20px rgba(0,0,0,.3);
+
+transition:.3s;
+}
+
+.directions-btn:hover{
+background:#a30000;
+transform:translateX(-50%) scale(1.05);
+}
+
+
+
+/* ---------------- INVITATION SECTION ---------------- */
+
+.invitation-section{
+background:#fdfaf7;
+padding:90px 20px;
+text-align:center;
+}
+
+.invite-title{
+font-family:'Playfair Display',serif;
+font-size:60px;
+margin-bottom:40px;
+color:#333;
+}
+
+.invite-text{
+max-width:700px;
+margin:auto;
+
+font-size:18px;
+line-height:2;
+
+color:#555;
+}
+
+.couple-names{
+font-family:'Great Vibes',cursive;
+font-size:46px;
+color:#8b0000;
+margin-top:25px;
+}
+
+
+
+/* ---------------- FAMILY / CONTACT SECTION ---------------- */
+
+.family-section{
+background:#fdfaf7;
+padding:100px 20px;
+text-align:center;
+}
+
+.family-title{
+font-family:'Playfair Display',serif;
+font-size:44px;
+margin-bottom:30px;
+color:#333;
+}
+
+.family-names{
+font-size:22px;
+line-height:1.8;
+color:#444;
+margin-bottom:50px;
+}
+
+.contact-title{
+font-family:'Playfair Display',serif;
+font-size:30px;
+margin-bottom:20px;
+color:#333;
+}
+
+.contact-list{
+margin-top:20px;
+
+display:flex;
+flex-direction:column;
+
+gap:15px;
+
+align-items:center;
+}
+
+.contact-item{
+text-decoration:none;
+
+font-size:20px;
+color:#444;
+
+transition:.3s;
+}
+
+.contact-item:hover{
+color:#8b0000;
+transform:scale(1.05);
+}
+
+
+
+/* ---------------- THANK YOU SECTION ---------------- */
+
+.thankyou-section{
+background:white;
+padding:120px 20px;
+text-align:center;
+}
+
+.thankyou-title{
+font-family:'Playfair Display',serif;
+font-size:56px;
+margin-bottom:40px;
+color:#2b2b2b;
+letter-spacing:2px;
+}
+
+.thankyou-text{
+max-width:800px;
+margin:auto;
+
+font-size:20px;
+line-height:2;
+
+color:#444;
+}
+
+.family-sign{
+font-family:'Playfair Display',serif;
+font-size:34px;
+color:#8b0000;
+margin-top:25px;
+}
+
+@keyframes cardFloat{
+
+0%{ transform:translateY(0px); }
+
+50%{ transform:translateY(-10px); }
+
+100%{ transform:translateY(0px); }
+
+}
+
+.royal-card{
+animation:cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+.petal{
+position:fixed;
+pointer-events:none;
+z-index:5;
+}
+
+/* -------- SECTION BLEND EFFECT -------- */
+
+.section-fade{
+position:relative;
+}
+
+.section-fade::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:120px;
+
+background:linear-gradient(
+rgba(253,246,240,0),
+#fdf6f0
+);
+
+pointer-events:none;
+}
+
+/* -------- LUXURY GOLD DIVIDER -------- */
+
+.section-divider{
+width:120px;
+height:2px;
+
+margin:70px auto;
+
+background:linear-gradient(
+to right,
+transparent,
+#d4af37,
+transparent
+);
+
+opacity:.8;
+}
